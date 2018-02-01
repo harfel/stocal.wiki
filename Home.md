@@ -1,5 +1,5 @@
 # stocal tutorial
-stocal is a python library for rule-based stochastic simulation (AKA Gillespie simulations). It is currently only available for python2.7. 
+stocal is a python library for rule-based stochastic simulation (AKA [Gillespie simulations](https://en.wikipedia.org/wiki/Gillespie_algorithm)). It is currently only available for python2.7. 
 
 ## Download and Installation
 The latest stable version of stocal can be obtained from github using the following commands:
@@ -68,7 +68,7 @@ However, this requires adding a dilution reaction for every chemical in model. T
 
 We take this scenario as a motivation to introduce rule-based modeling. Rules can be thought of as patterns for reactions, rather than specific reactions. As such, rules generate a whole set of reactions.
 
-Defining a rule requires to create a python class with some required attributes and methods. The class needs to be derived from `ReactionRule`, which requires our subclass to have the following attributes:
+Defining a rule requires to create a python [class](https://docs.python.org/2/tutorial/classes.html) with some required attributes and methods. The class needs to be derived from `ReactionRule`, which requires our subclass to have the following attributes:
 
 | attribute | description |
 | --------- | ----------- |
@@ -85,7 +85,7 @@ class Dilution(ReactionRule) :
     def novel_reactions(self, species) :
         yield self.Transition([species], [], 0.001)
 ```
-Note the use of `yield` in the `novel_reactions` method. This python keyword generates an on-the-fly iterable that contains all yielded items. If `yield` is unfamiliar to you, you can instead return a list of transitions without changing the behavior of the code:
+Note the use of `yield` in the `novel_reactions` method. This [python keyword](https://docs.python.org/2/reference/simple_stmts.html#the-yield-statement) generates an on-the-fly iterable that contains all yielded items. If `yield` is unfamiliar to you, you can instead return a list of transitions without changing the behavior of the code:
 ```python
     def novel_reactions(self, species) :
         return [ self.Transition([species], [], 0.001) ]
