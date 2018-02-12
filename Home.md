@@ -29,7 +29,7 @@ We can use this process, to sample stochastic trajectories. The method `Process.
 ```python
 trajectory = process.trajectory({'A':100}, steps=1000)
 for transition in trajectory :
-    print trajectory.time, trajectory.state.get('A', 0), trajectory.state.get('A2', 0)
+    print trajectory.time, trajectory.state['A'], trajectory.state['A2']
 ```
 This writes out the time and state of the first 1000 steps of the stochastic trajectory as white space separated data.
 
